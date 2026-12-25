@@ -253,9 +253,29 @@ Consider pinning Arduino_GFX to a specific version/commit so API changes don't b
   for the code (`LICENSE`), CC BY-NC-SA 4.0 for the enclosure, photos and docs (`LICENSE-hardware.txt`).
   **Done 25 Dec 2026 (in Fusion):** the foot is now solid (the through-going triangular opening is filled), and
   every printed part is exported as STL + 3MF, oriented as printed, plus the whole assembly as one STEP file, to
-  `enclosure/` (see "Exported files"). Photo of the finished clock at `docs/kitchen_clock.jpg`.
+  `enclosure/` (see "Exported files"). Photo of the finished clock at `docs/kitchen_clock.jpg` (rotated upright,
+  cropped, metadata stripped).
   **Released as `v1.0` on 25 Dec 2026.**
 - **Enclosure:** fully printed and assembled on 23 Dec 2026 – board, encoder and battery fitted; **everything fits**.
+- **The project is finished.** All 12 milestones are done. Later changes are maintenance or new features.
+
+### Repository and release
+
+- **Public GitHub repo:** https://github.com/gerthalberg/CYD-Kitchen-timer (branch `main`, remote `origin`).
+  Description and topics are set; the website field points to the `v1.0` release.
+- **Release `v1.0`:** https://github.com/gerthalberg/CYD-Kitchen-timer/releases/tag/v1.0 – release notes plus
+  all `enclosure/` files attached (STL, 3MF, STEP) and `kitchen_clock_enclosure_v1.0.zip`. If the enclosure files
+  change, replace the attached files too (`gh release upload v1.0 <files> --clobber`).
+- **History:** the local history was squashed into one English commit before the first push, so the public
+  history starts at "Kitchen clock v1.0". The `v1.0` tag was moved forward with documentation-only follow-ups on
+  25 Dec 2026. From now on, tag a new version (`v1.1` …) instead of moving `v1.0`.
+- **Commit identity:** this repo's `user.email` is set to the GitHub noreply address so the user's private email
+  never appears in public commits. Keep it that way.
+- **Before every push:** check that `include/secrets.h` is not tracked or staged.
+- The README and the repo description state that the whole project was built with Claude from the user's idea
+  and specification.
+- Tools: GitHub CLI is installed at `C:\Program Files\GitHub CLI\gh.exe` (logged in as the repo owner) and Git
+  for Windows is 2.56.
 
 ### Decisions made along the way
 
