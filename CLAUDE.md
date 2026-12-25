@@ -269,8 +269,12 @@ Consider pinning Arduino_GFX to a specific version/commit so API changes don't b
   the README on `main` (https://github.com/gerthalberg/CYD-Kitchen-timer/blob/main/README.md), so the link always
   shows the newest README.
 - **History:** the local history was squashed into one English commit before the first push, so the public
-  history starts at "Kitchen clock v1.0". The `v1.0` tag was moved forward with documentation-only follow-ups on
-  25 Dec 2026. From now on, tag a new version (`v1.1` …) instead of moving `v1.0`.
+  history starts at "Kitchen clock v1.0".
+- **Tagging rule (decided with the user):** after a **documentation-only** change (README, CLAUDE.md, photos,
+  release notes, re-exported enclosure files with unchanged geometry), move `v1.0` to the newest commit and
+  force-push the tag (`git tag -f -a v1.0 -m "Kitchen clock v1.0" HEAD` + `git push --force origin refs/tags/v1.0`).
+  The release follows the tag. A change to the **firmware or the enclosure geometry** gets a new tag
+  (`v1.1` …) and its own release instead.
 - **Commit identity:** this repo's `user.email` is set to the GitHub noreply address so the user's private email
   never appears in public commits. Keep it that way.
 - **Before every push:** check that `include/secrets.h` is not tracked or staged.
