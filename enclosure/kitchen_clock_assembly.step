@@ -10,14 +10,14 @@ FILE_DESCRIPTION(
 
 FILE_NAME(
 /* name */ 'kitchen_clock_assembly.step',
-/* time_stamp */ '2026-12-25T21:36:48+01:00',
+/* time_stamp */ '2026-12-25T22:45:30+01:00',
 /* author */ (''),
 /* organization */ (''),
 /* preprocessor_version */ 'ST-DEVELOPER v20.2',
 /* originating_system */ 'Autodesk Translation Framework v15.17.0.0',
 /* authorisation */ '');
 
-FILE_SCHEMA (('AUTOMOTIVE_DESIGN { 1 0 10303 214 3 1 1 }'));
+FILE_SCHEMA (('AUTOMOTIVE_DESIGN { 1 0 10303 214 3 1 1 }','PROCESS_PLANNING_SCHEMA'));
 ENDSEC;
 
 DATA;
@@ -83,16 +83,16 @@ SHAPE_REPRESENTATION_RELATIONSHIP()
 #35=NEXT_ASSEMBLY_USAGE_OCCURRENCE('Board (reference):1',
 'Board (reference):1','Board (reference):1',#13760,#13761,
 'Board (reference):1');
-#36=NEXT_ASSEMBLY_USAGE_OCCURRENCE('Frontdel:1','Frontdel:1',
-'Frontdel:1',#13760,#13762,'Frontdel:1');
-#37=NEXT_ASSEMBLY_USAGE_OCCURRENCE('Bagdaeksel:1','Bagdaeksel:1',
-'Bagdaeksel:1',#13760,#13763,'Bagdaeksel:1');
-#38=NEXT_ASSEMBLY_USAGE_OCCURRENCE('Encoderholder:1','Encoderholder:1',
-'Encoderholder:1',#13760,#13764,'Encoderholder:1');
-#39=NEXT_ASSEMBLY_USAGE_OCCURRENCE('Tommelhjul:1','Tommelhjul:1',
-'Tommelhjul:1',#13760,#13765,'Tommelhjul:1');
-#40=NEXT_ASSEMBLY_USAGE_OCCURRENCE('Fod:1','Fod:1','Fod:1',#13760,#13766,
-'Fod:1');
+#36=NEXT_ASSEMBLY_USAGE_OCCURRENCE('Front part:1','Front part:1',
+'Front part:1',#13760,#13762,'Front part:1');
+#37=NEXT_ASSEMBLY_USAGE_OCCURRENCE('Back cover:1','Back cover:1',
+'Back cover:1',#13760,#13763,'Back cover:1');
+#38=NEXT_ASSEMBLY_USAGE_OCCURRENCE('Encoder holder:1',
+'Encoder holder:1','Encoder holder:1',#13760,#13764,'Encoder holder:1');
+#39=NEXT_ASSEMBLY_USAGE_OCCURRENCE('Thumb wheel:1','Thumb wheel:1',
+'Thumb wheel:1',#13760,#13765,'Thumb wheel:1');
+#40=NEXT_ASSEMBLY_USAGE_OCCURRENCE('Foot:1','Foot:1','Foot:1',#13760,#13766,
+'Foot:1');
 #41=NEXT_ASSEMBLY_USAGE_OCCURRENCE('EC11 (reference):1',
 'EC11 (reference):1','EC11 (reference):1',#13760,#13767,
 'EC11 (reference):1');
@@ -188,31 +188,31 @@ REPRESENTATION_ITEM('')
 #94=STYLED_ITEM('',(#13799),#121);
 #95=STYLED_ITEM('',(#13799),#122);
 #96=MANIFOLD_SOLID_BREP('PCB',#8106);
-#97=MANIFOLD_SOLID_BREP('Glas + display',#8107);
-#98=MANIFOLD_SOLID_BREP('Hoejtaler',#8108);
+#97=MANIFOLD_SOLID_BREP('Glass + display',#8107);
+#98=MANIFOLD_SOLID_BREP('Speaker',#8108);
 #99=MANIFOLD_SOLID_BREP('USB-C',#8109);
-#100=MANIFOLD_SOLID_BREP('P1 stik',#8110);
+#100=MANIFOLD_SOLID_BREP('P1 connector',#8110);
 #101=MANIFOLD_SOLID_BREP('BOOT',#8111);
 #102=MANIFOLD_SOLID_BREP('RST',#8112);
-#103=MANIFOLD_SOLID_BREP('SW1 batterikontakt',#8113);
-#104=MANIFOLD_SOLID_BREP('TF-kort',#8114);
-#105=MANIFOLD_SOLID_BREP('P2-P5 stik',#8115);
+#103=MANIFOLD_SOLID_BREP('SW1 battery switch',#8113);
+#104=MANIFOLD_SOLID_BREP('TF card',#8114);
+#105=MANIFOLD_SOLID_BREP('P2-P5 connectors',#8115);
 #106=MANIFOLD_SOLID_BREP('P6 BAT',#8116);
-#107=MANIFOLD_SOLID_BREP('P7 hoejtaler',#8117);
-#108=MANIFOLD_SOLID_BREP('Batteri',#8118);
-#109=MANIFOLD_SOLID_BREP('Frontdel',#8119);
-#110=MANIFOLD_SOLID_BREP('Bagdaeksel',#8120);
-#111=MANIFOLD_SOLID_BREP('Encoderholder',#8121);
-#112=MANIFOLD_SOLID_BREP('Tommelhjul',#8122);
-#113=MANIFOLD_SOLID_BREP('Fod',#8123);
-#114=MANIFOLD_SOLID_BREP('EC11 krop',#8124);
-#115=MANIFOLD_SOLID_BREP('EC11 hals M7',#8125);
-#116=MANIFOLD_SOLID_BREP('EC11 aksel',#8126);
-#117=MANIFOLD_SOLID_BREP('EC11 ben',#8127);
-#118=MANIFOLD_SOLID_BREP('Body5',#8128);
-#119=MANIFOLD_SOLID_BREP('Body6',#8129);
-#120=MANIFOLD_SOLID_BREP('Body7',#8130);
-#121=MANIFOLD_SOLID_BREP('Body8',#8131);
+#107=MANIFOLD_SOLID_BREP('P7 speaker',#8117);
+#108=MANIFOLD_SOLID_BREP('Battery',#8118);
+#109=MANIFOLD_SOLID_BREP('Front part',#8119);
+#110=MANIFOLD_SOLID_BREP('Back cover',#8120);
+#111=MANIFOLD_SOLID_BREP('Encoder holder',#8121);
+#112=MANIFOLD_SOLID_BREP('Thumb wheel',#8122);
+#113=MANIFOLD_SOLID_BREP('Foot',#8123);
+#114=MANIFOLD_SOLID_BREP('EC11 body',#8124);
+#115=MANIFOLD_SOLID_BREP('EC11 bushing M7',#8125);
+#116=MANIFOLD_SOLID_BREP('EC11 shaft',#8126);
+#117=MANIFOLD_SOLID_BREP('EC11 pins',#8127);
+#118=MANIFOLD_SOLID_BREP('EC11 pin 1',#8128);
+#119=MANIFOLD_SOLID_BREP('EC11 pin 2',#8129);
+#120=MANIFOLD_SOLID_BREP('EC11 pin 3',#8130);
+#121=MANIFOLD_SOLID_BREP('EC11 pin 4',#8131);
 #122=MANIFOLD_SOLID_BREP('SW1 button',#8132);
 #123=FACE_BOUND('',#998,.T.);
 #124=FACE_BOUND('',#999,.T.);
@@ -14021,11 +14021,11 @@ SOLID_ANGLE_UNIT()
 #13760=PRODUCT_DEFINITION('kitchen_clock_assembly','koekkenur',#13769,#13759);
 #13761=PRODUCT_DEFINITION('board_reference','Board (reference)',#13770,
 #13759);
-#13762=PRODUCT_DEFINITION('front_part','Frontdel',#13771,#13759);
-#13763=PRODUCT_DEFINITION('back_cover','Bagdaeksel',#13772,#13759);
-#13764=PRODUCT_DEFINITION('encoder_holder','Encoderholder',#13773,#13759);
-#13765=PRODUCT_DEFINITION('thumb_wheel','Tommelhjul',#13774,#13759);
-#13766=PRODUCT_DEFINITION('foot','Fod',#13775,#13759);
+#13762=PRODUCT_DEFINITION('front_part','Front part',#13771,#13759);
+#13763=PRODUCT_DEFINITION('back_cover','Back cover',#13772,#13759);
+#13764=PRODUCT_DEFINITION('encoder_holder','Encoder holder',#13773,#13759);
+#13765=PRODUCT_DEFINITION('thumb_wheel','Thumb wheel',#13774,#13759);
+#13766=PRODUCT_DEFINITION('foot','Foot',#13775,#13759);
 #13767=PRODUCT_DEFINITION('ec11_reference','EC11 (reference)',#13776,#13759);
 #13768=PRODUCT_DEFINITION('sw1_button','SW1 button',#13777,#13759);
 #13769=PRODUCT_DEFINITION_FORMATION('',$,#13790);
@@ -14040,12 +14040,12 @@ SOLID_ANGLE_UNIT()
 #13778=PRODUCT_RELATED_PRODUCT_CATEGORY('koekkenur','koekkenur',(#13790));
 #13779=PRODUCT_RELATED_PRODUCT_CATEGORY('Board (reference)',
 'Board (reference)',(#13791));
-#13780=PRODUCT_RELATED_PRODUCT_CATEGORY('Frontdel','Frontdel',(#13792));
-#13781=PRODUCT_RELATED_PRODUCT_CATEGORY('Bagdaeksel','Bagdaeksel',(#13793));
-#13782=PRODUCT_RELATED_PRODUCT_CATEGORY('Encoderholder','Encoderholder',
-(#13794));
-#13783=PRODUCT_RELATED_PRODUCT_CATEGORY('Tommelhjul','Tommelhjul',(#13795));
-#13784=PRODUCT_RELATED_PRODUCT_CATEGORY('Fod','Fod',(#13796));
+#13780=PRODUCT_RELATED_PRODUCT_CATEGORY('Front part','Front part',(#13792));
+#13781=PRODUCT_RELATED_PRODUCT_CATEGORY('Back cover','Back cover',(#13793));
+#13782=PRODUCT_RELATED_PRODUCT_CATEGORY('Encoder holder',
+'Encoder holder',(#13794));
+#13783=PRODUCT_RELATED_PRODUCT_CATEGORY('Thumb wheel','Thumb wheel',(#13795));
+#13784=PRODUCT_RELATED_PRODUCT_CATEGORY('Foot','Foot',(#13796));
 #13785=PRODUCT_RELATED_PRODUCT_CATEGORY('EC11 (reference)',
 'EC11 (reference)',(#13797));
 #13786=PRODUCT_RELATED_PRODUCT_CATEGORY('SW1 button','SW1 button',(#13798));
@@ -14056,11 +14056,11 @@ SOLID_ANGLE_UNIT()
 #13789=PRODUCT_CONTEXT('part definition',#13788,'mechanical');
 #13790=PRODUCT('kitchen_clock_assembly','koekkenur',$,(#13789));
 #13791=PRODUCT('board_reference','Board (reference)',$,(#13789));
-#13792=PRODUCT('front_part','Frontdel',$,(#13789));
-#13793=PRODUCT('back_cover','Bagdaeksel',$,(#13789));
-#13794=PRODUCT('encoder_holder','Encoderholder',$,(#13789));
-#13795=PRODUCT('thumb_wheel','Tommelhjul',$,(#13789));
-#13796=PRODUCT('foot','Fod',$,(#13789));
+#13792=PRODUCT('front_part','Front part',$,(#13789));
+#13793=PRODUCT('back_cover','Back cover',$,(#13789));
+#13794=PRODUCT('encoder_holder','Encoder holder',$,(#13789));
+#13795=PRODUCT('thumb_wheel','Thumb wheel',$,(#13789));
+#13796=PRODUCT('foot','Foot',$,(#13789));
 #13797=PRODUCT('ec11_reference','EC11 (reference)',$,(#13789));
 #13798=PRODUCT('sw1_button','SW1 button',$,(#13789));
 #13799=PRESENTATION_STYLE_ASSIGNMENT((#13800));
