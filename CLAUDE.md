@@ -265,7 +265,9 @@ Consider pinning Arduino_GFX to a specific version/commit so API changes don't b
   Description and topics are set; the website field points to the `v1.0` release.
 - **Release `v1.0`:** https://github.com/gerthalberg/CYD-Kitchen-timer/releases/tag/v1.0 – release notes plus
   all `enclosure/` files attached (STL, 3MF, STEP) and `kitchen_clock_enclosure_v1.0.zip`. If the enclosure files
-  change, replace the attached files too (`gh release upload v1.0 <files> --clobber`).
+  change, replace the attached files too (`gh release upload v1.0 <files> --clobber`). The release notes link to
+  the README on `main` (https://github.com/gerthalberg/CYD-Kitchen-timer/blob/main/README.md), so the link always
+  shows the newest README.
 - **History:** the local history was squashed into one English commit before the first push, so the public
   history starts at "Kitchen clock v1.0". The `v1.0` tag was moved forward with documentation-only follow-ups on
   25 Dec 2026. From now on, tag a new version (`v1.1` …) instead of moving `v1.0`.
