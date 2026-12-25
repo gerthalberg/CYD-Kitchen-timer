@@ -377,51 +377,48 @@ position relative to the grille and the SW1 hole position.
 from the front** (USB-C on the left, thumb wheel on the right). Origin = centre between the board's four
 mounting holes.
 
-**Note:** the Fusion components, sketches and user parameters still have Danish names (e.g. `frihoejde`, `hjul_d`).
-Renaming them to English is planned; Fusion updates dependent expressions automatically when a parameter is renamed.
-
 **Components**
 | Component | Contents / printing |
 |---|---|
 | Board (reference) | PCB (body 105.6 mm + ears), glass/display, blocks for speaker, USB-C, P1, BOOT, RST, SW1, TF, P2–P5, P6, P7 and battery. Reference only. |
 | EC11 (reference) | Dummy of the encoder: body, M7 bushing, shaft, bent pins. Reference only. |
-| Frontdel (front part) | Frame + side walls + standoffs. Printed face down. |
-| Bagdaeksel (back cover) | Flat lid with countersunk M3 holes, speaker grille (47 holes Ø2.5) and 4 L-ribs for the battery. Printed outer face down. |
-| Encoderholder (encoder holder) | Flat plate 12 × 40 × 2 mm, Ø7.2 for the M7 bushing, 2 × Ø3.4 and a cut-out for the lid standoff. Printed flat. |
-| Tommelhjul (thumb wheel) | Ø22 × 3.5 mm, 36 grooves, D-hole. Printed flat. |
+| Front part | Frame + side walls + standoffs. Printed face down. |
+| Back cover | Flat lid with countersunk M3 holes, speaker grille (47 holes Ø2.5) and 4 L-ribs for the battery. Printed outer face down. |
+| Encoder holder | Flat plate 12 × 40 × 2 mm, Ø7.2 for the M7 bushing, 2 × Ø3.4 and a cut-out for the lid standoff. Printed flat. |
+| Thumb wheel | Ø22 × 3.5 mm, 36 grooves, D-hole. Printed flat. |
 | SW1 button | Push button for the battery switch: collar + square shaft. Printed standing on the collar. |
-| Fod (foot) | Loose cradle: seat, front lip, back support and strut, **solid** (no through-going opening). 80 mm wide. Printed standing on its base (as it stands on the table). |
+| Foot | Loose cradle: seat, front lip, back support and strut, **solid** (no through-going opening). 80 mm wide. Printed standing on its base (as it stands on the table). |
 
 **Important details and changes made during the design**
 - **Board standoffs are trimmed** flush with the PCB body (inside the mounting ears), otherwise they collide with
-  the edge of the PCB/display. Parameters `krop_b` = 105.6 mm and `krop_spil` = 0.2 mm. Consequence: only approx.
+  the edge of the PCB/display. Parameters `body_w` = 105.6 mm and `body_clearance` = 0.2 mm. Consequence: only approx.
   1 mm of material between the insert and the trimmed side – press the inserts in carefully.
 - **The thumb wheel sits at the front** (just behind the front plate) and the EC11 body behind the holder.
-  Wheel axis at X = `board_b/2 + spil + panel_b + vaeg + hjul_udstik − hjul_d/2` (≈ 68 mm), Y = `hjul_y` (10 mm).
+  Wheel axis at X = `board_w/2 + clearance + panel_w + wall + wheel_protrusion − wheel_d/2` (≈ 68 mm), Y = `wheel_y` (10 mm).
 - **The EC11 shaft is shortened:** the user's EC11 measures 27 mm from the bottom of the body to the top of the
   shaft. It is cut to **18 mm in total (9 mm off)** so the shaft top is flush with the wheel's front face.
   `enc_total` is a derived parameter that always shows the required length.
-- **The EC11 pins are bent 90°.** The body sits `enc_ben_luft` = 1 mm in front of the back cover.
-- **Encoder holder standoffs:** Ø8 mm (`holder_soejle_d`), 32 mm apart (`holder_soejle_afst`), 10 mm high
-  (`enc_dybde`, derived).
-- **D-hole in the wheel** enlarged by 0.2 mm: `hjul_hul_d` = 6.3 mm, `hjul_hul_flade` = 4.7 mm.
+- **The EC11 pins are bent 90°.** The body sits `enc_pin_gap` = 1 mm in front of the back cover.
+- **Encoder holder standoffs:** Ø8 mm (`holder_standoff_d`), 32 mm apart (`holder_standoff_dist`), 10 mm high
+  (`enc_depth`, derived).
+- **D-hole in the wheel** enlarged by 0.2 mm: `wheel_hole_d` = 6.3 mm, `wheel_hole_flat` = 4.7 mm.
 - **Screen opening** moved 3.5 mm towards the top edge (battery-connector side) after a test print: `aa_off_y` = 3.5 mm.
 - **SW1 hole:** first moved 2.5 mm away from the USB port after a test print, then moved back (the board was not
-  fully seated during the first test), then set from a precise measurement: `sw1_kant` = 37.23 mm,
-  `sw1_x` = `board_b/2 − sw1_kant` = 22.77 mm.
+  fully seated during the first test), then set from a precise measurement: `sw1_edge` = 37.23 mm,
+  `sw1_x` = `board_w/2 − sw1_edge` = 22.77 mm.
 - **The foot is not screwed on:** at 17° the clock rests on its rear bottom edge, so a foot screwed to the lid
   could not hold it stably. The foot is therefore a **loose cradle** the clock stands in. Its back plate only goes
-  up to Y = `fod_ryg_top` (−24 mm) so it doesn't cover the speaker grille.
+  up to Y = `foot_back_top` (−24 mm) so it doesn't cover the speaker grille.
 - **Back cover standoffs:** 2 full-height ones in the right-hand panel (Y = ±30.6 mm) and 2 on the left that hang
-  from the lid with a 45° cone underneath (printable without supports), at Y = ±`laag_boss_y` (22 mm).
+  from the lid with a 45° cone underneath (printable without supports), at Y = ±`lid_boss_y` (22 mm).
 
 **SW1 push button**
-- The top wall has a **square hole** `knap_hul` = 3.6 mm, centred on the SW1 actuator (`sw1_z` = 1.9 mm behind
-  the PCB back face), and on the inside a **1 mm deep recess** (`knap_lomme_d`) around the hole. The recess edge on
-  the board side is flush with the PCB back face; the other three sides extend `krave_kant` + `knap_spil` beyond
+- The top wall has a **square hole** `btn_hole` = 3.6 mm, centred on the SW1 actuator (`sw1_z` = 1.9 mm behind
+  the PCB back face), and on the inside a **1 mm deep recess** (`btn_recess_d`) around the hole. The recess edge on
+  the board side is flush with the PCB back face; the other three sides extend `collar_margin` + `btn_clearance` beyond
   the hole.
-- The button has a **collar** (6.6 mm wide, `krave_t` = 0.9 mm thick) that sits in the recess and keeps it captive,
-  and a **square shaft** `knap_skaft` = 3.2 mm that runs through the hole and **protrudes 1 mm** (`knap_udstik`).
+- The button has a **collar** (6.6 mm wide, `collar_t` = 0.9 mm thick) that sits in the recess and keeps it captive,
+  and a **square shaft** `btn_shaft` = 3.2 mm that runs through the hole and **protrudes 1 mm** (`btn_protrusion`).
 - Fit it from the inside before the board is mounted.
 
 **Screws and inserts (all M3; inserts 4 mm long, 5 mm OD, hole Ø4.5 × 5.5 mm deep in Ø10 standoffs)**
@@ -433,24 +430,24 @@ Renaming them to English is planned; Fusion updates dependent expressions automa
 **Key parameters (mm)**
 | Parameter | Value | Note |
 |---|---|---|
-| front_t / glas_luft / disp_h / pcb_t | 1.6 / 0.4 / 5.0 / 1.6 | confirmed by test print |
-| frihoejde | 12.5 | PCB back face to lid (the speaker needs approx. 12.5) |
-| vaeg / laag_t / yder_fas | 2.0 / 2.0 / 1.0 | wall, lid, outer chamfer |
-| panel_b | 14 | extra width for the thumb wheel |
-| aabning_margin / aabning_fas | 1.0 / 1.2 | screen opening = active area + margin |
+| front_t / glass_gap / disp_h / pcb_t | 1.6 / 0.4 / 5.0 / 1.6 | confirmed by test print |
+| rear_clearance | 12.5 | PCB back face to lid (the speaker needs approx. 12.5) |
+| wall / lid_t / outer_chamfer | 2.0 / 2.0 / 1.0 | wall, lid, outer chamfer |
+| panel_w | 14 | extra width for the thumb wheel |
+| opening_margin / opening_chamfer | 1.0 / 1.2 | screen opening = active area + margin |
 | aa_off_x / aa_off_y | 0 / 3.5 | screen opening offset |
-| insert_d / insert_dybde / soejle_d | 4.5 / 5.5 / 10 | |
-| hjul_d / hjul_t / hjul_udstik / hjul_y | 22 / 3.5 / 2.5 / 10 | thumb wheel |
-| enc_total (derived) / enc_hals / enc_krop | 18 / 7 / 6.5 | enc_hals is an estimate |
-| usb_y / sw1_x / tf_x | 6.1 / 22.77 / 18.5 | sw1_x derived from measured `sw1_kant` = 37.23 |
-| hoejt_x / hoejt_y | 11.6 / −8.1 | speaker position |
-| bat_x / bat_y / bat_b / bat_h / bat_t | −28.9 / 0 / 32 / 48 / 8 | battery |
-| haeldning / fod_b / fod_t / fod_bag | 17° / 80 / 3 / 35 | foot |
+| insert_d / insert_depth / standoff_d | 4.5 / 5.5 / 10 | |
+| wheel_d / wheel_t / wheel_protrusion / wheel_y | 22 / 3.5 / 2.5 / 10 | thumb wheel |
+| enc_total (derived) / enc_bushing / enc_body_h | 18 / 7 / 6.5 | enc_bushing is an estimate |
+| usb_y / sw1_x / tf_x | 6.1 / 22.77 / 18.5 | sw1_x derived from measured `sw1_edge` = 37.23 |
+| spk_x / spk_y | 11.6 / −8.1 | speaker position |
+| bat_x / bat_y / bat_w / bat_h / bat_t | −28.9 / 0 / 32 / 48 / 8 | battery |
+| tilt / foot_w / foot_t / foot_back | 17° / 80 / 3 / 35 | foot |
 | Total depth | approx. 23.1 | front part 21.1 + lid 2.0 |
 
 **Known limitations of the model**
 - **The foot profile is computed by a Python script** from the current values and does not follow automatically
-  if `haeldning`, the depth or the wall thickness changes. Ask Claude to regenerate it.
+  if `tilt`, the depth or the wall thickness changes. Ask Claude to regenerate it.
 - **The speaker grille, battery ribs and the wheel's D-hole/grooves** are drawn numerically from the parameter
   values and do not move automatically if the related parameters change.
 - The blocks in `Board (reference)` are estimates from photos/drawings (the speaker and TF blocks overlap slightly
@@ -459,18 +456,14 @@ Renaming them to English is planned; Fusion updates dependent expressions automa
 **Exported files (`enclosure/`, 25 Dec 2026)** – each part oriented as printed, centred in X/Y, resting on Z = 0, mm:
 | File | Part | Print orientation | Size X × Y × Z (mm) |
 |---|---|---|---|
-| `front_part.stl/.3mf` | Frontdel | front face down | 139.0 × 75.2 × 21.1 |
-| `back_cover.stl/.3mf` | Bagdaeksel | outer face down, ribs up | 139.0 × 75.2 × 5.0 |
-| `encoder_holder.stl/.3mf` | Encoderholder | flat | 12.0 × 40.0 × 2.0 |
-| `thumb_wheel.stl/.3mf` | Tommelhjul | flat | 22.0 × 22.0 × 3.5 |
+| `front_part.stl/.3mf` | Front part | front face down | 139.0 × 75.2 × 21.1 |
+| `back_cover.stl/.3mf` | Back cover | outer face down, ribs up | 139.0 × 75.2 × 5.0 |
+| `encoder_holder.stl/.3mf` | Encoder holder | flat | 12.0 × 40.0 × 2.0 |
+| `thumb_wheel.stl/.3mf` | Thumb wheel | flat | 22.0 × 22.0 × 3.5 |
 | `sw1_button.stl/.3mf` | SW1 button | standing on the collar | 6.6 × 5.0 × 3.0 |
-| `foot.stl/.3mf` | Fod | standing on its base | 80.0 × 61.9 × 16.8 |
+| `foot.stl/.3mf` | Foot | standing on its base | 80.0 × 61.9 × 16.8 |
 | `kitchen_clock_assembly.step` | whole assembly (incl. reference components) | model coordinates | – |
 
 The foot was made solid rather than given separate end walls: printed on its base, the strut would form an
 internal roof at only approx. 23° over an 80 mm long cavity, which would sag. Solid, the slicer's infill supports it.
 Re-export after any change in Fusion (ask Claude – the export script orients the parts automatically).
-
-## Ideas for later
-
-- Rename the Fusion components, sketches and parameters to English.
