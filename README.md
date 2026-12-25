@@ -7,7 +7,7 @@ Arduino_GFX and LVGL 8. The enclosure is 3D printed in PETG.
 
 The on-screen texts (date, labels) are in Danish. Everything else in the project is in English.
 
-<img src="docs/kitchen_clock.jpg" alt="The finished kitchen clock" width="400">
+<img src="docs/kitchen_clock.jpg" alt="The finished kitchen clock" width="600">
 
 ## Features
 
